@@ -5,10 +5,20 @@
     var n = parseFloat(t);
     return { n: isNaN(n) ? null : n, s: t.toLowerCase() };
   }
+  // A table in SECTIONS (render.grouped_table: one TBODY per season on the
+  // trades page, each opened by a <tr class="group"> year row, R282) sorts
+  // INSIDE each section and keeps its label row first. Sorting one body
+  // across the table would scatter the year rows, and a label row's single
+  // cell has no cells[index] to compare. Every other table has one TBODY.
   function sortBy(table, index, asc) {
-    var body = table.tBodies[0];
-    if (!body) return;
-    var rows = Array.prototype.slice.call(body.rows);
+    Array.prototype.forEach.call(table.tBodies, function (body) {
+      sortBody(body, index, asc);
+    });
+  }
+  function sortBody(body, index, asc) {
+    var rows = Array.prototype.slice.call(body.rows).filter(function (r) {
+      return !r.classList.contains("group");
+    });
     rows.sort(function (a, b) {
       var x = val(a.cells[index]), y = val(b.cells[index]);
       // A BLANK CELL SINKS IN BOTH DIRECTIONS, and it used to float to the
