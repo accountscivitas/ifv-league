@@ -1,2 +1,3 @@
 User-agent: *
+Allow: /calendar.ics
 Disallow: /

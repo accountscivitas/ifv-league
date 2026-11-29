@@ -1,5 +1,7 @@
 :root { --ink:#1b1b1b; --dim:#666; --rule:#dcdcdc; --accent:#8a1c1c;
         --bg:#fff; --soft:#faf9f7; }
+.roast { border-left:4px solid var(--accent); background:var(--soft);
+  padding:.25rem 1rem; margin:1rem 0 1.5rem; }
 /* THE TIMELINE'S FOUR ROUNDS, IN FOUR DIFFERENT HUES -- owner, 2026-09-19:
    "we should fix the colors so that they're different. They look way too
    similar... A single red doesn't work very well."
@@ -732,3 +734,38 @@ td.fell { color:var(--c-neg); }
 @media print {
   figure.chartwrap { break-inside:avoid; }
 }
+
+ol.agenda { list-style:none; margin:.4rem 0 1.6rem; padding:0; white-space:normal; }
+ol.agenda li { padding:.6rem 0; border-bottom:1px solid var(--rule); }
+ol.agenda .when { display:block; font-size:.86rem; font-weight:600;
+  font-variant-numeric:tabular-nums; }
+ol.agenda .what { display:block; }
+ol.agenda .detail { display:block; font-size:.88rem; color:var(--dim); }
+ol.agenda li.dim .when, ol.agenda li.dim .what { color:var(--dim); font-weight:400; }
+@media (min-width:40rem) {
+  ol.agenda li { display:grid; grid-template-columns:15rem 1fr; column-gap:1rem; }
+  ol.agenda .when { grid-row:span 2; }
+}
+#calc-players { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin:.4rem 0 1rem; }
+#calc-players .group { flex:1 1 16rem; min-width:0; }
+#calc-players h3 { font-size:.74rem; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--dim); margin:.4rem 0 .4rem; font-weight:600; }
+#calc-players button { display:block; width:100%; text-align:left; font:inherit;
+  font-size:.92rem; padding:.42rem .6rem; margin:0 0 .35rem; cursor:pointer;
+  border:1px solid var(--rule); border-radius:4px; background:var(--bg); color:var(--ink); }
+#calc-players button:hover, #calc-players button.on {
+  border-color:var(--accent); color:var(--accent); }
+#calc-players button.on { font-weight:600; }
+#calc-players button .dim { margin-left:.2rem; font-size:.85rem; }
+#calc-options tbody tr { cursor:pointer; }
+#calc-options button { font:inherit; color:var(--accent); background:none;
+  border:0; padding:0; cursor:pointer; text-decoration:underline; }
+#calc-options tr.on td { font-weight:600; }
+#calc-options tr.on td:first-child::before { content:"\25B6\00a0"; font-size:.7em; }
+#calc-schedule label { display:flex; flex-direction:column; gap:.15rem;
+  font-size:.78rem; color:var(--dim); }
+#calc-schedule input { width:5.2rem; }
+#calc-verdict p { margin:.3rem 0; }
+#calc-verdict .ok { font-weight:600; }
+#calc-dead td:first-child { white-space:normal; min-width:6.5rem; }
+#calc fieldset.chk input[type=radio] { margin:0 .3rem 0 0; }
