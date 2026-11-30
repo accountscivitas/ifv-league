@@ -172,8 +172,8 @@
 <h4 id="amendment-1-keeper-cutoff-for-free-agent-acquisitions">Amendment 1 — Keeper cutoff for free-agent acquisitions</h4>
 <p><strong>Free agents acquired after Sunday of Week 12</strong> (the first divisional-playoff games) <strong>cannot be kept.</strong></p>
 <p>Supersedes Part 1's <em>"Acquisitions that occur after the end of the regular season (e.g., any acquisition on or after Thursday of Week 14, the first pickups in the playoffs)."</em></p>
-<p><em>Source:</em> owner, 2026-08-24. This is why several teams carry fewer than 16 keeper-eligible players on the pre-keeper worksheet.</p>
-<p><em>Implementation:</em> <code>ifv.rules.eligibility.is_keeper_eligible</code> takes <code>season_fa_cutoff_period</code>; <code>seasons.keeper_fa_cutoff</code> stores it per season. Acquisition timestamps must be compared in league time — see Amendment note below.</p>
+<p><em>Source:</em> owner, 2026-08-24. This is why several teams carry fewer than 16 keeper-eligible players on the pre-keeper worksheet. It applies to every season ("Started from the beginning of time", owner, 2026-11-28).</p>
+<p><em>Implementation:</em> the cutoff is a timestamp, the end of that Sunday in league time, stored per season in <code>seasons.keeper_fa_cutoff</code> and filled from <code>raw/external/nflverse/games.csv.gz</code> (R294); <code>eligibility.cutoff_for</code> reads it and <code>eligibility.after_fa_cutoff</code> compares against it. <code>ifv.rules.eligibility.is_keeper_eligible</code> still takes <code>season_fa_cutoff_period</code>. Acquisition timestamps must be compared in league time — see Amendment note below.</p>
 <h4 id="amendment-2-nomination-order-tie-breaks-sort-descending">Amendment 2 — Nomination-order tie-breaks sort descending</h4>
 <p>Where Part 1 says <em>"quarterfinalists in points order; remaining teams in points order,"</em> <strong>"points order" means most points first (descending).</strong></p>
 <p><em>Source:</em> owner, 2026-08-25.</p>
@@ -190,8 +190,7 @@
 <p><strong>Part 1 was not wrong when written; it went stale in 2021.</strong> MEASURED over every recorded season:</p>
 <table><thead><tr><th>era</th><th>seasons</th><th>weeks</th><th>divisional weeks</th></tr></thead><tbody><tr><td>2 divisions of 6</td><td>2011</td><td>12</td><td>—</td></tr><tr><td>no divisions</td><td>2012</td><td>13</td><td>—</td></tr><tr><td>13-week</td><td>2013–2020</td><td>13</td><td>1–3 and 11–13</td></tr><tr><td><strong>14-week</strong></td><td>2021–2026</td><td>14</td><td>1–3 and 12–14</td></tr></tbody></table>
 <p>The 13-week seasons ran 78 games — 13 per team — so each team <strong>dropped one inter-division opponent</strong>, breaking Part 1's own "every other team once" clause. From 2021 the league runs <strong>84 games — 14 per team</strong> — and satisfies the scheduling rule exactly.</p>
-<p><em>Implementation:</em> <code>ifv.leagueops.schedule.FOURTEEN_WEEK_FROM_SEASON = 2021</code> and <code>intra_weeks_for(season)</code>. A generator that hard-coded 13 would emit a schedule that cannot satisfy the rule it implements.</p>
-<hr>
+<p><em>Implementation:</em> the regular-season length is stored per season in <code>seasons.regular_season_weeks</code> (written by the season close, <code>bin/ifv_seasons.py</code>), and <code>ifv.leagueops.schedule.intra_weeks_for(season)</code> reads it through <code>league.settings(season)</code>. A generator that hard-coded 13 would emit a schedule that cannot satisfy the rule it implements.</p>
 <h3 id="implementation-notes">Implementation notes</h3>
 <p>These are not rules. They are decisions about how the rules are computed, kept here so the reasoning sits next to the text it interprets.</p>
 <p><strong>Timestamps.</strong> All acquisition times are stored as full ISO-8601 in league time (<code>America/New_York</code>), never UTC-truncated dates. A Sunday 23:00 ET pickup truncates to Monday under UTC, crossing Amendment 1's cutoff and stripping a keeper right that exists. <code>processDate</code> is authoritative for a resolved waiver claim; <code>proposedDate</code> is re-stamped to match it once a batch runs, so it is not a submission time.</p>
