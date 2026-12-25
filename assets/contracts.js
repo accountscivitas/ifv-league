@@ -49,7 +49,7 @@
   // "simplify" it back on the grounds that the mutation is inert.
   function isTerm(term, want) {
     if (want === "F") return term.charAt(term.length - 1) === "F";
-    if (want === "CUT") return term === "CUT";
+    if (want === "CUT") return term === "CUT" || term === "B cut";
     return term === want || term === want + "F";
   }
 
