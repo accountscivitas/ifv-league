@@ -29,7 +29,7 @@ h2 { font-size:1.15rem; margin:2.4rem 0 .6rem; padding-bottom:.32rem;
 h2 small { font-weight:400; color:var(--dim); font-size:.85rem; }
 nav { margin:0 0 2rem; padding-bottom:.9rem; border-bottom:1px solid var(--rule);
       font-size:.9rem; }
-nav a { margin-right:1.1rem; }
+nav a { margin-right:1.1rem; display:inline-block; }   /* or no line could break between two links */
 nav a.ext::after { content:" \2197"; font-size:.8em; }
 a { color:var(--accent); text-decoration:none; }
 a:hover { text-decoration:underline; }
@@ -39,6 +39,7 @@ table { border-collapse:collapse; width:100%; margin:.5rem 0 1.2rem;
         font-size:.92rem; display:block; overflow-x:auto;
         white-space:nowrap; }
 @media (min-width: 46rem) { table { display:table; white-space:normal; } }
+.wraps table { white-space:normal; }
 th, td { text-align:left; padding:.42rem .6rem; border-bottom:1px solid var(--rule); }
 th { font-weight:600; font-size:.74rem; text-transform:uppercase;
      letter-spacing:.05em; color:var(--dim); }
@@ -125,6 +126,10 @@ fieldset.chk label { display:inline-block; margin:.15rem .7rem .15rem 0;
   margin:0 0 1.2rem; }
 .seasonnav.bottom { margin:2.5rem 0 0; padding-top:1rem;
   border-top:1px solid var(--rule); }
+/* Every season's list of weeks, on every such list: sized for a thumb. */
+.years { display:flex; flex-wrap:wrap; gap:.1rem .2rem; margin:0 -.4rem 1rem;
+  font-size:.95rem; }
+.years > * { padding:.25rem .4rem; }
 .dim { color:var(--dim); font-weight:400; }
 /* The performance timeline, after a Grand Slam timeline. THE LETTER IS THE
    DATA; the wash behind it is a second channel and never the only one, which
