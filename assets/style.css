@@ -39,6 +39,8 @@ table { border-collapse:collapse; width:100%; margin:.5rem 0 1.2rem;
         font-size:.92rem; display:block; overflow-x:auto;
         white-space:nowrap; }
 @media (min-width: 46rem) { table { display:table; white-space:normal; } }
+/* The season grids need about 56rem, so they scroll for longer than the rest. */
+@media (max-width: 60rem) { table.timeline, table.settings { display:block; } }
 .wraps table { white-space:normal; }
 th, td { text-align:left; padding:.42rem .6rem; border-bottom:1px solid var(--rule); }
 th { font-weight:600; font-size:.74rem; text-transform:uppercase;
@@ -89,7 +91,7 @@ dl.guide dd { margin:0; color:var(--dim); }
   color:var(--dim); font-size:.85rem; }
 .controls button { cursor:pointer; }
 .controls button:hover { border-color:var(--accent); color:var(--accent); }
-.toggles { display:flex; gap:.4rem; margin:.5rem 0 1rem; }
+.toggles { display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0 1rem; }
 .toggles button { font:inherit; font-size:.85rem; padding:.3rem .7rem;
   border:1px solid var(--rule); border-radius:4px; background:var(--bg);
   color:var(--dim); cursor:pointer; }
@@ -115,7 +117,7 @@ dl.guide dd { margin:0; color:var(--dim); }
   border-left:3px solid var(--rule); color:var(--dim); }
 .doc table { margin:0 0 1.4rem; }
 .doc hr { border:0; border-top:1px solid var(--rule); margin:2.4rem 0; }
-.doc code { font-size:.88em; }
+.doc code { font-size:.88em; overflow-wrap:anywhere; }
 fieldset.chk { border:1px solid var(--rule); border-radius:4px;
   padding:.3rem .6rem .5rem; margin:0 0 .6rem; }
 fieldset.chk legend { font-size:.72rem; text-transform:uppercase;
@@ -320,6 +322,15 @@ ul.bracket li { padding:.3rem 0 .3rem .75rem; border-left:2px solid var(--rule);
 figure.chartwrap { margin:1rem 0 1.6rem; padding:0; }
 figure.chartwrap svg { width:100%; height:auto; display:block;
   max-width:100%; overflow:visible; }
+/* A phone draws a chart at its own size and scrolls it, because shrinking it to
+   fit left its labels under 5px (R388). */
+@media (max-width: 46rem) {
+  .chartscroll { overflow-x:auto; overflow-y:hidden; }
+  figure.chartwrap .chartscroll svg { max-width:none;
+    width:max(100%, calc(var(--w) * 1px)); }
+  .chartscroll:has(> svg)::before { content:"Swipe sideways to see the whole chart";
+    position:sticky; left:0; display:inline-block; margin-bottom:.4rem;
+    color:var(--dim); font-size:.8rem; } }
 /* ⛔ THE GAP IS DELIBERATE AND WAS TOO SMALL. Owner, 2026-09-20, on the
    Elo caption: "for text like this, there needs to be more space b/w the
    text and the chart". At .55rem a five-line paragraph sat hard against
