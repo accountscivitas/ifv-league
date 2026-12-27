@@ -1,6 +1,8 @@
 (function () {
   function val(cell) {
-    var t = (cell.textContent || "").trim().replace(/[$,]/g, "");
+    // "Week 12" is the number 12: as text it sorts before "Week 6".
+    var t = (cell.textContent || "").trim().replace(/[$,]/g, "")
+      .replace(/^week\s+(?=\d)/i, "");
     if (t === "" || t === "\u2014") return { n: null, s: "" };
     var n = parseFloat(t);
     return { n: isNaN(n) ? null : n, s: t.toLowerCase() };
